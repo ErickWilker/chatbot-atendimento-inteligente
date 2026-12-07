@@ -1,0 +1,14 @@
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
+
+# Logs e temporários
+*.log
+tmp/
+
+# Dependências (o projeto não usa nenhuma, mas por garantia)
+node_modules/

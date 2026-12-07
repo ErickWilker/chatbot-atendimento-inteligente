@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Chatbot de atendimento inteligente para empresa de logística: rastreio de carga, prazos, cotação de frete e mais. Funciona offline como PWA." />
+  <meta name="theme-color" content="#075e54" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Chat Logística" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
+  <title>Chatbot Atendimento Inteligente — TransLog</title>
+</head>
+<body>
+  <div class="app">
+    <header class="cabecalho">
+      <div class="avatar" aria-hidden="true">L</div>
+      <div class="cabecalho-info">
+        <h1 class="nome">Lia — Atendimento TransLog</h1>
+        <p class="status"><span class="ponto-online" aria-hidden="true"></span> online · responde na hora</p>
+      </div>
+    </header>
+
+    <main id="mensagens" class="mensagens" aria-live="polite" aria-label="Conversa com o atendente virtual"></main>
+
+    <div id="sugestoes" class="sugestoes" aria-label="Tópicos sugeridos"></div>
+
+    <form id="form-envio" class="barra-envio" autocomplete="off">
+      <label class="sr-only" for="campo-texto">Digite sua mensagem</label>
+      <input
+        id="campo-texto"
+        class="campo-texto"
+        type="text"
+        placeholder="Digite sua mensagem…"
+        enterkeyhint="send"
+      />
+      <button class="botao-enviar" type="submit" aria-label="Enviar mensagem">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z" />
+        </svg>
+      </button>
+    </form>
+  </div>
+
+  <script src="conhecimento.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

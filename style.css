@@ -1,0 +1,271 @@
+/* style.css — Chat estilo WhatsApp, mobile-first e responsivo. */
+
+:root {
+  --verde-cabecalho: #075e54;
+  --verde-botao: #128c7e;
+  --verde-bolha-usuario: #dcf8c6;
+  --fundo-chat: #ece5dd;
+  --bolha-bot: #ffffff;
+  --texto: #1c1e21;
+  --texto-suave: #667781;
+  --raio: 10px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: #d6dbd4;
+  color: var(--texto);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Contêiner do app: ocupa a tela toda no celular e vira um "aparelho"
+   centralizado em telas grandes. */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--fundo-chat);
+  box-shadow: 0 0 24px rgba(0, 0, 0, 0.18);
+}
+
+/* ---------- Cabeçalho ---------- */
+.cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+  background: var(--verde-cabecalho);
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #063b33;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.cabecalho-info .nome {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.cabecalho-info .status {
+  font-size: 0.82rem;
+  opacity: 0.9;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ponto-online {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #25d366;
+  display: inline-block;
+}
+
+/* ---------- Área de mensagens ---------- */
+.mensagens {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  /* Textura sutil inspirada no fundo clássico de chats. */
+  background-image: radial-gradient(rgba(0, 0, 0, 0.045) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.bolha {
+  max-width: 82%;
+  padding: 9px 11px 6px;
+  border-radius: var(--raio);
+  font-size: 1rem;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.13);
+  position: relative;
+}
+
+.bolha-bot {
+  align-self: flex-start;
+  background: var(--bolha-bot);
+  border-top-left-radius: 2px;
+}
+
+.bolha-usuario {
+  align-self: flex-end;
+  background: var(--verde-bolha-usuario);
+  border-top-right-radius: 2px;
+}
+
+.bolha .hora {
+  display: block;
+  text-align: right;
+  font-size: 0.68rem;
+  color: var(--texto-suave);
+  margin-top: 4px;
+}
+
+/* Indicador "digitando..." com três pontinhos animados. */
+.digitando {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  padding: 14px 14px;
+}
+
+.digitando span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #9aa5ab;
+  animation: pulsar 1.2s infinite ease-in-out;
+}
+
+.digitando span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.digitando span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes pulsar {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+/* ---------- Sugestões (chips tocáveis) ---------- */
+.sugestoes {
+  display: flex;
+  gap: 8px;
+  padding: 8px 12px;
+  overflow-x: auto;
+  flex-shrink: 0;
+  scrollbar-width: none;
+}
+
+.sugestoes::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1.5px solid var(--verde-botao);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--verde-cabecalho);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip:active {
+  background: var(--verde-botao);
+  color: #fff;
+}
+
+/* ---------- Barra de envio ---------- */
+.barra-envio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+  flex-shrink: 0;
+}
+
+.campo-texto {
+  flex: 1;
+  min-height: 50px;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 999px;
+  font-size: 1rem; /* 16px evita o zoom automático do iOS ao focar */
+  background: #fff;
+  color: var(--texto);
+  outline: none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.botao-enviar {
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  border: none;
+  border-radius: 50%;
+  background: var(--verde-botao);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.botao-enviar:active {
+  background: var(--verde-cabecalho);
+}
+
+/* Acessibilidade: esconde visualmente, mantém para leitores de tela. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* ---------- Telas maiores ---------- */
+@media (min-width: 768px) {
+  .app {
+    height: calc(100dvh - 32px);
+    margin-top: 16px;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .bolha {
+    max-width: 75%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .digitando span {
+    animation: none;
+  }
+}
